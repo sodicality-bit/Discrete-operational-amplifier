@@ -1,0 +1,107 @@
+<!--
+  sample-index.html
+  シンプルな1ページのサンプルHTML（日本語）。
+  使い方:
+   - このファイルを index.html として保存
+   - images/ フォルダに画像を入れる
+   - 必要に応じて title / meta description / コンテンツを変更
+   - ローカルで確認: python3 -m http.server 8000 など
+   - 公開についてはチャットの手順を参照してください
+-->
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>サイトのタイトル — ここを変更してください</title>
+  <meta name="description" content="このページはサンプルのHTMLです。説明文をここに入れてください。">
+  <meta name="theme-color" content="#0b72ff">
+
+  <!-- 基本スタイル（必要に応じて外部CSSに分けてください） -->
+  <style>
+    :root{--bg:#f7f9ff;--accent:#0b72ff;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Segoe UI', Roboto, "Helvetica Neue", Arial; margin:0; color:#111}
+    header{background:linear-gradient(90deg,var(--accent),#2ea6ff);color:white;padding:1rem}
+    .container{max-width:980px;margin:0 auto;padding:1rem}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:700}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;margin-left:1rem}
+
+    main{padding:2rem 1rem;background:var(--bg)}
+    .hero{display:grid;grid-template-columns:1fr;gap:1rem;align-items:center}
+    .hero h1{margin:0 0 .5rem 0;font-size:1.8rem}
+    .hero p{margin:0;color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+    .card{background:white;padding:1rem;border-radius:10px;box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+
+    footer{padding:1rem 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+    /* レスポンシブ */
+    @media(min-width:720px){
+      .hero{grid-template-columns:1fr 360px}
+      .hero h1{font-size:2.2rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">あなたのサイト名</div>
+      <nav aria-label="メインナビゲーション">
+        <a href="#features">特長</a>
+        <a href="#about">概要</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>シンプルなHTMLサイトのサンプル</h1>
+        <p>このページは初心者向けのシンプルなサンプルです。編集して自分のサイトに仕立ててください。</p>
+
+        <div class="cards" id="features">
+          <article class="card">
+            <h3>使いやすい</h3>
+            <p>HTMLとCSSだけで簡単に編集できます。静的ホスティングに最適。</p>
+          </article>
+          <article class="card">
+            <h3>モバイル対応</h3>
+            <p>viewportが設定済み。スマホでも読みやすい設計です。</p>
+          </article>
+          <article class="card">
+            <h3>公開が簡単</h3>
+            <p>GitHub Pages / Netlify / Vercel 等で数分で公開できます。</p>
+          </article>
+        </div>
+      </div>
+
+      <aside class="card" id="about">
+        <h3>概要</h3>
+        <p>index.html を作り、images/ に画像を置き、CSSを編集して公開するだけ。詳細な公開手順はチャット内で説明します。</p>
+      </aside>
+    </section>
+
+    <section style="margin-top:1.5rem" id="contact">
+      <h2>お問い合わせ（サンプル）</h2>
+      <form onsubmit="alert('送信サンプル: 実際の送信処理は未実装です。') ; return false;">
+        <label>お名前<br><input type="text" name="name" style="width:100%;padding:.5rem;margin-top:.25rem" required></label>
+        <label style="display:block;margin-top:.5rem">メッセージ<br><textarea name="message" style="width:100%;padding:.5rem;margin-top:.25rem" rows="4" required></textarea></label>
+        <button type="submit" style="margin-top:.6rem;padding:.6rem 1rem;background:var(--accent);color:white;border:none;border-radius:6px">送信</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2025 あなたの名前 — <a href="#" style="color:inherit;opacity:.9">プライバシー</a></div>
+  </footer>
+
+  <script>
+    // 簡単なJS: メニューやインタラクションを追加する場合に編集
+    // ここでは特に必須の処理は入れていません。
+  </script>
+</body>
+</html>
